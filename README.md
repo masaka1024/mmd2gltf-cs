@@ -90,6 +90,7 @@ MMD と同じ式でシェーディングを組み立て直します。
 **ステージ1〜4 まで完了。** PMX→glTF 変換も物理ベイクも C# 側だけで完結しており、
 Python 版への依存はない (`tools/` の突合スクリプトは、出力を Python 版と
 比較して検証するために残してある)。
+出力する `extras.mmd` は [スキーマ V1.3.0](https://github.com/masaka1024/mmd2gltf-gui/blob/V1.3.0/mmd2gltf/extrasMmd_schema.md) の形式 (Python 版 V1.3.0 と同じ)。
 
 | ステージ | 内容 | 状態 |
 |---|---|---|

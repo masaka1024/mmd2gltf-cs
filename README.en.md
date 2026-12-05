@@ -90,6 +90,7 @@ The earlier Python implementation, [mmd2gltf-gui](https://github.com/masaka1024/
 **Stages 1–4 are complete.** Both PMX→glTF conversion and physics baking run entirely in C#,
 with no dependency on the Python version (the comparison scripts in `tools/` are kept to verify
 the output against the Python version).
+The `extras.mmd` it writes follows [schema V1.3.0](https://github.com/masaka1024/mmd2gltf-gui/blob/V1.3.0/mmd2gltf/extrasMmd_schema.md) (same as the Python version V1.3.0).
 
 | Stage | What | Status |
 |---|---|---|
