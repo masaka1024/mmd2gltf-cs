@@ -21,11 +21,12 @@
 > | Convert (C# version, built-in physics baking) | [mmd2gltf-cs](https://github.com/masaka1024/mmd2gltf-cs) — same output format as gui. Bakes swaying parts with our own engine |
 > | Run it in Unity | [mmd2gltf-unity-physics-importer](https://github.com/masaka1024/mmd2gltf-unity-physics-importer) — Editor extension. Ships a Bullet-compatible engine (does not use PhysX) |
 > | Run it in Unreal Engine 5 | [mmd2gltf-ue5-physics-importer](https://github.com/masaka1024/mmd2gltf-ue5-physics-importer) — C++ plugin. A C++ port of the same engine (does not use Chaos) |
-> | Run it in Blender | `mmd2gltf-blender-physics-importer` (in preparation) — add-on. Wired to Blender's built-in Bullet |
-> | (Library) the physics engine itself | [mmd2gltf-cs-physics](https://github.com/masaka1024/mmd2gltf-cs-physics) — the Bullet 2.75-compatible engine used by cs / Unity / UE5. Not used directly |
+> | Run it in Blender | [mmd2gltf-blender-physics-importer](https://github.com/masaka1024/mmd2gltf-blender-physics-importer) — Add-on. Ships a C++ build of the same engine (Blender's built-in Bullet is also selectable) |
+> | View it in a browser / on the desktop | [FacetGL](https://github.com/masaka1024/facetgl) — Viewer (web version available). Opens `.glb` files with `extras.mmd` in MMD shading, and runs physics (experimental) on the same engine |
+> | (Library) the physics engine itself | [mmd2gltf-cs-physics](https://github.com/masaka1024/mmd2gltf-cs-physics) — Bullet 2.75-compatible engine used by cs / Unity (UE5, Blender and FacetGL use ports of it). Not used directly |
 > | (Alternative route) export glTF/FBX from Blender's mmd_tools | [mmd-to-gltf-exporter](https://github.com/masaka1024/mmd-to-gltf-exporter) — no `extras.mmd` (physics is not rebuilt) |
 >
-> Unity and UE5 use the same engine, so swaying behaves identically in both. The Blender version runs on Blender's built-in Bullet, so the motion is close but not identical.
+> Secondary-motion behavior matches across Unity, UE5 and Blender (default in-house engine) because they share the same engine. In Blender, the in-house engine is available only on Windows x64 and macOS arm64; elsewhere (Intel Mac, Linux, etc.) it falls back to Blender's built-in Bullet automatically. In Bullet mode the motion is close but not identical.
 >
 > **This repository**: the **C# version** (successor) of the converter. Its output has the same format as gui, and it can bake swaying physics with mmd2gltf-cs-physics.
 
