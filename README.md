@@ -53,6 +53,12 @@ MMD/MikuMikuDance および PmxEditor とは無関係の非公式・独立実装
 macOS 版は `mmd2gltf.app` を `Applications` へドラッグする。
 Apple の公証を受けていないので、初回は右クリック →「開く」で起動する。
 
+> **v0.2.1 の物理ベイクは、今の `main` と結果が違う。** v0.2.1 の後に、エンジンの接触の扱いを 2 か所直した
+> (前のステップから残した接触点の距離の符号と、独自設定 `SymmetricBreakingDistance` の既定を OFF にしたこと。
+> [mmd2gltf-cs-physics Issue #4](https://github.com/masaka1024/mmd2gltf-cs-physics/issues/4))。
+> 修正後のエンジンを使うには、次のリリースまではソースからビルドする (→ [ビルドと実行](#ビルドと実行))。
+> 変換済みの GLB の揺れ方は、変換し直すまで変わらない。物理をベイクしない変換には影響しない。
+
 ## 変換した .glb を確認する
 
 変換結果は [FacetGL](https://github.com/masaka1024/facetgl) で、`extras.mmd` の材質
@@ -224,7 +230,7 @@ physbake model.glb -o model_phys.glb
 | `--dry-run` | — | GLB を書かずに統計だけ出す |
 
 既定の 30Hz × 4サブは実効刻み 1/120s。貫入対策でエンジン側が 2 -> 4 に上げた
-(physics 5396f63) ため、Unity 側の既定 (1/60 × 1サブ) の倍の細かさで解いている。
+(physics 5396f63)。Unity 側の既定 (1/60 × 2サブ) も、実効刻みは同じ 1/120s。
 これらの既定値の実体を持っているのはエンジンなので、実際に使われた値は
 出力 GLB の `extras.physicsBake` に記録される。
 
@@ -331,6 +337,8 @@ PNG の画素も 246枚中 235枚が完全一致、残り11枚は 16bit PNG の 
 深い貫入・ボーンの方向変化角・VMD統計のいずれも PMXエディタのベイク結果と
 同水準に収まっている (詳細は engine 側リポジトリの調査記録)。
 ただし**これは1モデルでの結果**であり、全モデルでの保証ではない。
+また、この実測は 2026年12月に接触の扱いを直す ([Issue #4](https://github.com/masaka1024/mmd2gltf-cs-physics/issues/4)) より前のもので、
+修正後の測り直しはまだしていない。
 
 ### ★物理はフレーム単位では再現しない (カオス的)
 

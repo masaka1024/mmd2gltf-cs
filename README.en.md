@@ -52,6 +52,14 @@ None of them require .NET to be installed.
 On macOS, drag `mmd2gltf.app` into `Applications`.
 The app is not notarized by Apple, so the first time, launch it with right-click → "Open".
 
+> **The physics bake in v0.2.1 gives different results from the current `main`.** After v0.2.1, two things were
+> fixed in how the engine handles contacts: the sign of the distance of contact points kept from the previous step,
+> and the engine-specific setting `SymmetricBreakingDistance`, which is now off by default
+> ([mmd2gltf-cs-physics Issue #4](https://github.com/masaka1024/mmd2gltf-cs-physics/issues/4)).
+> Until the next release, build from source to use the fixed engine (→ [Build and run](#build-and-run)).
+> The motion in GLB files you have already converted does not change until you convert them again.
+> Conversion without the physics bake is not affected.
+
 ## Viewing the converted .glb
 
 You can check the result in [FacetGL](https://github.com/masaka1024/facetgl) **as it looks in MMD**,
@@ -224,7 +232,7 @@ Main `physbake` options:
 | `--dry-run` | — | Print statistics only, without writing the GLB |
 
 The default 30Hz × 4 substeps gives an effective step of 1/120 s. The engine raised substeps from 2 to 4
-to prevent penetration (physics 5396f63), so it solves twice as finely as the Unity side's default (1/60 × 1 substep).
+to prevent penetration (physics 5396f63). The Unity side's default (1/60 × 2 substeps) has the same effective step of 1/120 s.
 The engine owns these defaults, so the values actually used are recorded in
 `extras.physicsBake` of the output GLB.
 
@@ -330,6 +338,8 @@ That said, fidelity has been measured. With model A + a long motion, deep skirt-
 the change in bone direction angles and the VMD statistics are all at the same level as PMX Editor's
 baked result (details in the engine repository's investigation notes).
 However, **this is the result for one model**, not a guarantee for every model.
+It was also measured before the contact handling was fixed in December 2026 ([Issue #4](https://github.com/masaka1024/mmd2gltf-cs-physics/issues/4)),
+and has not been measured again since.
 
 ### ★Physics does not reproduce frame by frame (it is chaotic)
 
